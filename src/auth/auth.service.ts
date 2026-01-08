@@ -51,10 +51,14 @@ export class AuthService {
 
     async validateRefreshToken(userId:number,refreshToken:string){
      const user=await this.userService.findOne(userId);
-     if(!user ) throw new UnauthorizedException("Invaild refresh token")
+     if(!user || !user.hashedRefreshToken ) throw new UnauthorizedException("Invaild refresh token")
      const isRefreshTokenMatch= await argon.verify(user.hashedRefreshToken,refreshToken)
         if(!isRefreshTokenMatch) throw new UnauthorizedException("Invaild refresh token")
 
             return user;
+    }
+
+    async logout(userId:number){
+        return this.userService.update(userId,null)
     }
 }

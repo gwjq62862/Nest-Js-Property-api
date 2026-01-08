@@ -26,11 +26,12 @@ export class UserService {
     return this.userRepository.findOne({where:{id},select:["id","email","firstName","lastName","avatarUrl",'hashedRefreshToken'] })
   }
 
-  update(userId:number,refreshToken:string) {
+  update(userId:number,refreshToken:string | null) {
      return this.userRepository.update({id:userId},{hashedRefreshToken:refreshToken})
   }
 
   remove(id: number) {
     return `This action removes a #${id} user`;
   }
+
 }

@@ -2,6 +2,7 @@ import { Controller, HttpCode, HttpStatus, Post, Request, UseGuards } from '@nes
 import { AuthService } from './auth.service';
 import { AuthGuard } from '@nestjs/passport';
 import { RefreshTokenGuard } from './guard/refresh-token/refresh-token.guard';
+import { JwtguardGuard } from './guard/jwtguard.ts/jwtguard.ts.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -20,8 +21,15 @@ export class AuthController {
   @UseGuards(RefreshTokenGuard)
   @Post("refresh")
   async refresh(@Request() req) {
-   const token =  this.authService.refreshToken(req.user.id)
-   //return token
+    const token = this.authService.refreshToken(req.user.id)
+    //return token
     return token
+  }
+
+  @UseGuards(JwtguardGuard)
+  @Post("logout")
+  async logout(@Request() req) {
+    await this.authService.logout(req.user.id)
+    return { message: "Logged out successfully" }
   }
 }

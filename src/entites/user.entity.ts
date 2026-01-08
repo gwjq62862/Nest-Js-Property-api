@@ -25,8 +25,8 @@ export class User {
     @Column()
     avatarUrl: string;
 
-    @Column({nullable:true})
-    hashedRefreshToken:string;
+    @Column({nullable:true,type:"text"})
+    hashedRefreshToken:string | null;
 
     @CreateDateColumn()
     createdAt: Date;
