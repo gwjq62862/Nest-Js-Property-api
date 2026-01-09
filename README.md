@@ -128,9 +128,39 @@ This command runs the seeders located in `src/seeding/`, creating users and prop
 | `PUT` | `/property/:id` | Update property | No |
 | `DELETE` | `/property/:id` | Delete property | No |
 
+## 🔒 Security
+
+- **Data Serialization**: This project uses `ClassSerializerInterceptor` globally to automatically exclude sensitive fields (like `password` and `hashedRefreshToken`) from API responses.
+- **Authentication**: All protected routes require a valid JWT Access Token.
+- **Password Hashing**: Passwords are hashed using `bcrypt` before being stored in the database.
+
 ## 🧪 Testing
 
+This project includes a comprehensive test suite covering unit and end-to-end (e2e) scenarios.
 
+### Running Tests
+
+```bash
+# Unit tests
+npm run test
+
+# End-to-End tests (covers Auth flow: Register, Login, Refresh, Logout)
+npm run test:e2e
+
+# Test coverage
+npm run test:cov
+```
+
+**Note**: The E2E tests interact with the database. Ensure your PostgreSQL instance is running.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ## 📂 Project Structure
 
