@@ -1,6 +1,8 @@
 import { BeforeInsert, Column, CreateDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Property } from "./property.entity";
 import * as bcrypt from 'bcryptjs';
+import { Exclude } from "class-transformer";
+import { Role } from "src/auth/enums/role.enum";
 
 @Entity()
 export class User {
@@ -19,13 +21,21 @@ export class User {
     email: string;
 
     @Column({nullable:true})
+    @Exclude()
     password:string;
-
+ 
+    @Column({
+        type: "enum",
+        enum: Role,
+        default: Role.User
+    })
+    roles:Role;
 
     @Column()
     avatarUrl: string;
 
     @Column({nullable:true,type:"text"})
+    @Exclude()
     hashedRefreshToken:string | null;
 
     @CreateDateColumn()

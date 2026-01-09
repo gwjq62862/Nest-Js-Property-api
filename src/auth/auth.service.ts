@@ -23,11 +23,13 @@ export class AuthService {
             throw new UnauthorizedException("Invalid credentials")
         }
 
-        return { id: user.id }
+        return { id: user.id,roles:user.roles }
     }
 
     async login(userId: number) {
-        const payload: JwtPayload = { sub: userId }
+        const user = await this.userService.findOne(userId);
+        if(!user) throw new UnauthorizedException("User not found!")
+         const payload: JwtPayload = { sub: user.id, roles: user.roles };
         const token = this.jwtService.sign(payload)
         const refreshToken = this.jwtService.sign(payload,{
             secret:process.env.REFRESH_JWT_SECRET,

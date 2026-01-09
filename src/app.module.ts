@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { getPgConfig} from 'db.config';
+import { getPgConfig} from '../db.config';
 import { PropertyModule } from './module/property/property.module';
 import { ConfigModule } from '@nestjs/config';
 import { UserModule } from './user/user.module';

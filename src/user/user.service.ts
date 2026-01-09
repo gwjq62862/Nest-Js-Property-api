@@ -23,7 +23,7 @@ export class UserService {
     return this.userRepository.findOne({where:{email}})
    }
   findOne(id: number) {
-    return this.userRepository.findOne({where:{id},select:["id","email","firstName","lastName","avatarUrl",'hashedRefreshToken'] })
+    return this.userRepository.findOne({where:{id},select:["id","email","firstName","lastName","avatarUrl",'hashedRefreshToken',"roles"] })
   }
 
   update(userId:number,refreshToken:string | null) {
@@ -31,7 +31,7 @@ export class UserService {
   }
 
   remove(id: number) {
-    return `This action removes a #${id} user`;
+    return this.userRepository.delete({id});
   }
 
 }

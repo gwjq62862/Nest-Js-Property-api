@@ -25,7 +25,7 @@ export class Property {
     propertyFeature: PropertyFeature;
 
 
-    @ManyToOne(() => User, user => user.properties)
+    @ManyToOne(() => User, user => user.properties,{onDelete:'CASCADE'})
     user: User;
 
      @ManyToMany(()=>User,user=>user.likedProperties)
